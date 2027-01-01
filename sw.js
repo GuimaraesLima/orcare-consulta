@@ -8,7 +8,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CAIXA), chave = e.request.mode === 'navigate' ? './' : e.request
     if (u.pathname.includes('/assets/')) { const g = await c.match(chave); if (g) return g }
-    try { const r = await fetch(e.request); if (r.ok) await c.put(chave, r.clone()); return r }
+    try { const r = await fetch(e.request, e.request.mode === 'navigate' ? { cache: 'no-store' } : undefined); if (r.ok) await c.put(chave, r.clone()); return r }
     catch (x) { const g = await c.match(chave); if (g) return g; throw x }
   })())
 })
